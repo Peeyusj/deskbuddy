@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+
+/*
+ * Visual language: calm and modern. Soft neutral background, white cards with a
+ * hairline border and a whisper of shadow, one green accent, Inter type.
+ * Themes: light, dark, or follow the system (html[data-theme]).
+ */
+:root {
+  --paper: #f6f6f3;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunken: #efefeb;
+  --ink: #17181a;
+  --ink-2: #3c3f43;
+  --muted: #6b6e73;
+  --line: #e6e5e0;
+  --line-strong: #d4d3cd;
+  --accent: #1e7a59;
+  --accent-hover: #18684b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2f1e9;
+  --warn: #9a6213;
+  --warn-soft: #fbf0dc;
+  --danger: #c2412d;
+  --fig: #26332e;
+  --fig-far: #a5b0ab;
+  --prop: #dcdad2;
+  --prop-2: #ebe9e2;
+  --scene: #eef3ef;
+  --shadow-sm: 0 1px 2px rgb(23 24 26 / 0.05);
+  --shadow-md: 0 1px 2px rgb(23 24 26 / 0.04), 0 6px 24px -6px rgb(23 24 26 / 0.1);
+  --shadow-lg: 0 10px 40px -10px rgb(23 24 26 / 0.22), 0 2px 6px rgb(23 24 26 / 0.06);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #131416;
+  --surface: #1b1c1f;
+  --raised: #222327;
+  --sunken: #25272b;
+  --ink: #f1f1ee;
+  --ink-2: #cdcdc9;
+  --muted: #9a9ca0;
+  --line: #2b2d31;
+  --line-strong: #3a3c41;
+  --accent: #5cc595;
+  --accent-hover: #78d3a9;
+  --accent-ink: #0a1912;
+  --accent-soft: #1b2d24;
+  --warn: #e3ad5c;
+  --warn-soft: #2d2517;
+  --danger: #d9553f;
+  --fig: #e7eae8;
+  --fig-far: #5d6661;
+  --prop: #34373c;
+  --prop-2: #2a2c30;
+  --scene: #1d2421;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 12px 40px -10px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #131416;
+    --surface: #1b1c1f;
+    --raised: #222327;
+    --sunken: #25272b;
+    --ink: #f1f1ee;
+    --ink-2: #cdcdc9;
+    --muted: #9a9ca0;
+    --line: #2b2d31;
+    --line-strong: #3a3c41;
+    --accent: #5cc595;
+    --accent-hover: #78d3a9;
+    --accent-ink: #0a1912;
+    --accent-soft: #1b2d24;
+    --warn: #e3ad5c;
+    --warn-soft: #2d2517;
+    --danger: #d9553f;
+    --fig: #e7eae8;
+    --fig-far: #5d6661;
+    --prop: #34373c;
+    --prop-2: #2a2c30;
+    --scene: #1d2421;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 12px 40px -10px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-scene: var(--scene);
+  --color-danger: var(--danger);
+  --shadow-card: var(--shadow-md);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-pop: var(--shadow-lg);
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+}
+
+/* Tailwind v4 resets button cursors to "default"; clickable things should look clickable. */
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+[role='switch'],
+[role='option'],
+[role='radio'],
+[role='tab'],
+a[href],
+label[for],
+summary,
+select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Layered so utilities like outline-none can override it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Popovers, menus and dialogs: a short scale+fade in. */
+@keyframes db-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes db-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.db-pop[data-state='open'],
+.db-pop[data-state='delayed-open'],
+.db-pop[data-state='instant-open'] {
+  animation: db-pop-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.db-fade[data-state='open'] {
+  animation: db-fade-in 160ms ease;
+}
+/* Radix centres dialogs with translate; keep that during the animation. */
+[role='alertdialog'].db-pop[data-state='open'] {
+  animation: db-fade-in 160ms ease;
+}
+
+@keyframes db-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.db-rise {
+  animation: db-rise 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes db-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+.db-breathe {
+  animation: db-breathe 3.2s ease-in-out infinite;
+}
